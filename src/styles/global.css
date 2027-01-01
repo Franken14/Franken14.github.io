@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/*
+ * Two-color + one-accent systems palette:
+ *   Color 1 (Canvas):  Deep Obsidian (#0A0F18)  | Light Alabaster (#F5F7FA)
+ *   Color 2 (Surface): Refined Slate (#131C2B)  | Crisp Paper (#FFFFFF)
+ *   Accent (Signal):   Electric Teal (#2DD4BF)  | Deep Teal (#0D9488)
+ */
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0a0f18;
+  --bg-surface: #131c2b;
+  --bg-elevated: #192436;
+  --bg-code: #0d1420;
+  --border-subtle: #223047;
+  --border-strong: #314563;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-fg: #042f2e;
+  --accent-soft: rgba(45, 212, 191, 0.11);
+  --accent-border: rgba(45, 212, 191, 0.32);
+  --accent-glow: rgba(45, 212, 191, 0.16);
+  --grid-dot: rgba(148, 163, 184, 0.15);
+  --nav-bg: rgba(10, 15, 24, 0.82);
+  --shadow-card: 0 12px 32px -12px rgba(2, 6, 14, 0.65);
+
+  /* Semantic tokens reserved strictly for simulator states */
+  --sim-ok: #2dd4bf;
+  --sim-warn: #f59e0b;
+  --sim-err: #f43f5e;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #edf2f7;
+  --bg-code: #eef3f8;
+  --border-subtle: #d8e1ec;
+  --border-strong: #b8c7d9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --accent-border: rgba(13, 148, 136, 0.32);
+  --accent-glow: rgba(13, 148, 136, 0.12);
+  --grid-dot: rgba(71, 85, 105, 0.18);
+  --nav-bg: rgba(245, 247, 250, 0.84);
+  --shadow-card: 0 12px 28px -14px rgba(15, 23, 42, 0.12);
+
+  --sim-ok: #0d9488;
+  --sim-warn: #d97706;
+  --sim-err: #e11d48;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.accent-pill {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.slate-pill {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* MDX Case Study Prose Styling */
+.case-study-prose {
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.case-study-prose h2 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.case-study-prose h3 {
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.case-study-prose p {
+  margin-bottom: 1.1rem;
+}
+
+.case-study-prose ul,
+.case-study-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.case-study-prose ul {
+  list-style-type: disc;
+}
+
+.case-study-prose ol {
+  list-style-type: decimal;
+}
+
+.case-study-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.case-study-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.case-study-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-study-prose code:not(pre code) {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent);
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+}
+
+.case-study-prose pre {
+  background-color: var(--bg-code) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.case-study-prose blockquote {
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-surface);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 0.65rem 0.65rem 0;
+  margin: 1.5rem 0;
+  color: var(--text-primary);
+}
+
+.case-study-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.case-study-prose th {
+  text-align: left;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.case-study-prose td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+/* Light/dark Shiki dual-theme swap */
+[data-theme="light"] .astro-code,
+[data-theme="light"] .astro-code span {
+  color: var(--shiki-light) !important;
+  background-color: var(--bg-code) !important;
+}
+
+[data-theme="dark"] .astro-code,
+[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--bg-code) !important;
+}

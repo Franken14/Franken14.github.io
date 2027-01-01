@@ -1,0 +1,53 @@
+---
+import { PROFILE } from '../data/profile';
+import { withBase } from '../utils/url';
+---
+
+<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8"
+  >
+    <div class="flex items-center gap-2 font-mono">
+      <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+      <span>{PROFILE.name}</span>
+      <span>·</span>
+      <span>Built with Astro + Tailwind CSS</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5 font-mono">
+      <a
+        href={PROFILE.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--accent)]"
+      >
+        GitHub
+      </a>
+      <a
+        href={PROFILE.links.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--accent)]"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={PROFILE.links.leetcode}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--accent)]"
+      >
+        LeetCode
+      </a>
+      <a
+        href={withBase(PROFILE.links.resume)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--accent)]"
+      >
+        Resume
+      </a>
+      <a href="#top" class="transition-colors hover:text-[var(--accent)]">Top ↑</a>
+    </div>
+  </div>
+</footer>

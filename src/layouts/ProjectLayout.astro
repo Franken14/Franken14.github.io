@@ -1,0 +1,164 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { withBase } from '../utils/url';
+
+interface Metric {
+  value: string;
+  label: string;
+}
+
+interface NextProject {
+  id: string;
+  title: string;
+  category: string;
+}
+
+interface Props {
+  title: string;
+  category: string;
+  summary: string;
+  repoUrl: string;
+  stack: string[];
+  metrics: Metric[];
+  nextProject?: NextProject;
+}
+
+const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Case Study | Jugnu Gill`} description={summary}>
+  <article class="pb-20">
+    <!-- Project Header Banner -->
+    <header class="relative overflow-hidden border-b border-[var(--border-subtle)]">
+      <div class="bg-dot-grid pointer-events-none absolute inset-0 opacity-45"></div>
+      <div class="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <a
+          href={withBase('/#projects')}
+          class="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          <span>Back to Portfolio</span>
+        </a>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <span class="accent-pill rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
+            {category}
+          </span>
+          <a
+            href="#simulator"
+            class="slate-pill inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span>Jump to Interactive Simulator ↓</span>
+          </a>
+        </div>
+
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          {title}
+        </h1>
+
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          {summary}
+        </p>
+
+        <!-- Actions & Stack -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm"
+          >
+            <span>View Source on GitHub</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+          <a href="#architecture" class="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm">
+            Architecture Diagram
+          </a>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          {
+            metrics.map((m) => (
+              <div class="surface-card rounded-xl p-4">
+                <div class="font-mono text-2xl font-bold text-[var(--accent)] tabular-nums">{m.value}</div>
+                <div class="mt-1 text-xs text-[var(--text-secondary)]">{m.label}</div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          {stack.map((tech) => <span class="slate-pill rounded-md px-2.5 py-1 font-mono text-xs">{tech}</span>)}
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Case Study Body -->
+    <div class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
+      <!-- Interactive Simulator Section -->
+      <section id="simulator" class="scroll-mt-24">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+              Interactive System Visual
+            </div>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Test the System Live in Your Browser
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-[var(--text-muted)]">Client-side state simulation</span>
+        </div>
+        <slot name="simulator" />
+      </section>
+
+      <!-- Architecture Diagram -->
+      <section id="architecture" class="mt-14 scroll-mt-24">
+        <div class="mb-4">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+            System Topology
+          </div>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Architecture Overview
+          </h2>
+        </div>
+        <slot name="diagram" />
+      </section>
+
+      <!-- MDX Prose -->
+      <div class="case-study-prose mt-12">
+        <slot />
+      </div>
+
+      <!-- Next Case Study Card -->
+      {
+        nextProject && (
+          <div class="mt-16 border-t border-[var(--border-subtle)] pt-10">
+            <a
+              href={withBase(`/projects/${nextProject.id}`)}
+              class="surface-card surface-card-interactive flex items-center justify-between gap-4 rounded-2xl p-6"
+            >
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  Next Engineering Case Study
+                </div>
+                <div class="mt-1 text-xl font-bold text-[var(--text-primary)]">{nextProject.title}</div>
+                <div class="mt-1 font-mono text-xs text-[var(--accent)]">{nextProject.category}</div>
+              </div>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                →
+              </span>
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

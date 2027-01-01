@@ -1,0 +1,93 @@
+---
+title: Distributed Rate Limiter
+category: Distributed Systems · Go
+order: 1
+summary: High-throughput distributed rate limiting service engineered in Go with Redis Cluster, atomic Lua Token Bucket enforcement, gobreaker Fail-Open resilience, and Prometheus observability.
+repoUrl: https://github.com/Franken14/rate-limiter
+stack:
+  - Go
+  - Redis Cluster
+  - Lua
+  - gobreaker
+  - Docker
+  - Prometheus
+metrics:
+  - value: 48,402 RPS
+    label: Benchmarked local throughput (100 concurrent workers)
+  - value: 8.9 ms
+    label: p99 latency under sustained load (p50 = 3.2ms)
+  - value: O(1) Memory
+    label: 16 MB -> ~2 MB per user after Token Bucket pivot
+highlights:
+  - Atomic Redis Lua Token Bucket eliminates Check-Then-Act race conditions across cluster nodes.
+  - Fail-Open Circuit Breaker (gobreaker) cuts outage p99 latency from 200ms timeouts to <1ms local fallback.
+  - Emits cooperative X-RateLimit-* headers and Prometheus metrics for fallback and throttle alerting.
+simulator: rate-limiter
+---
+
+## Problem Statement & Constraints
+
+Building an in-memory rate limiter for a single process is trivial. Building one that stays accurate across horizontally scaled API pods—without adding disk I/O latency or turning a cache outage into a full API outage—requires explicit trade-offs across **consistency, availability, memory complexity, and concurrency safety**.
+
+Early architectural alternatives considered and rejected:
+
+| Alternative | Why It Was Rejected |
+| :--- | :--- |
+| **Sticky Sessions (Load Balancer)** | Creates severe hot-spotting when noisy clients spike and breaks horizontal autoscaling flexibility. |
+| **Gossip Protocol Across Pods** | High coordination complexity and network chatter for rate-limiting state; weak consistency under bursts. |
+| **Relational DB (Postgres / MySQL)** | Disk I/O round-trips (`10ms+`) add unacceptable overhead on the hot path of every API request. |
+| **Redis Cluster + Atomic Lua (Chosen)** | Sub-millisecond in-memory operations with `redis.UniversalClient` supporting both single-node and clustered topologies. |
+
+---
+
+## Key Engineering Pivot: Sliding Window Log → Token Bucket
+
+The first iteration used a **Sliding Window Log** backed by Redis Sorted Sets (`ZSET`). Under stress testing at 100,000 requests/minute, memory consumption hit an unsustainable scaling wall:
+
+- **Observation**: Storing a timestamp entry for every single request grew Redis memory to **~16 MB per active user** (`O(N)` space complexity).
+- **Subtle Bug Caught**: During `miniredis` unit tests, rapid requests arriving within the same millisecond collided under `ZADD key timestamp timestamp` because Sorted Set members must be unique—requiring `timestamp-uniqueID` composite members.
+- **The Pivot**: Migrated to a **Token Bucket** stored in Redis Hashes, tracking only two fields (`tokens` and `last_refill`) regardless of traffic volume.
+- **Measured Impact**: Memory dropped from **16 MB to ~2 MB** base overhead (`O(1)` space), while overall throughput increased by **+7%**.
+
+---
+
+## Eliminating Race Conditions with Atomic Lua Scripts
+
+In a naive client implementation (`GET` → compare → `INCR`), two concurrent requests arriving at the same instant can both observe `9 < 10`, both increment, and allow `11` requests through.
+
+Executing the entire refill-and-consume calculation inside a single **Redis Lua script** guarantees atomicity on the Redis shard without introducing distributed locks or extra network round-trips. Coupled with `go-redis` connection pooling, the middleware stays fast even under 100 concurrent workers.
+
+---
+
+## Fail-Open Resilience & Circuit Breaker
+
+> Prioritized **Availability over strict global Consistency** during Redis partitions: it is far better to enforce an approximate local limit than to take down core APIs because the rate-limiter cache restarted.
+
+During outage testing, stopping Redis caused p99 API latency to spike to **200ms** because every incoming request waited on a TCP timeout before falling back. Wrapping Redis calls with **`gobreaker`**:
+
+1. Trips the circuit to **`OPEN`** after **3 consecutive failures**.
+2. Short-circuits subsequent requests straight to an **in-memory fallback Token Bucket** in **`<1ms`**.
+3. Periodically probes Redis in **`HALF-OPEN`** state to heal automatically once connectivity returns.
+
+---
+
+## Benchmark Results & Observability
+
+Stress tested using [`hey`](https://github.com/rakyll/hey) (`hey -n 20000 -c 100 http://localhost:8080/`):
+
+```text
+Summary:
+  Total:        0.4132 secs
+  Slowest:      0.0152 secs
+  Fastest:      0.0001 secs
+  Average:      0.0041 secs
+  Requests/sec: 48402.13
+
+Latency distribution:
+  10% in 0.0011 secs
+  50% in 0.0032 secs
+  95% in 0.0084 secs
+  99% in 0.0089 secs
+```
+
+Every HTTP response—allowed or throttled—returns cooperative `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers so clients can back off precisely instead of hammering the gateway. Runtime health is exposed at `/metrics` via Prometheus (`rate_limit_requests_total{mechanism="redis|fallback", status="allowed|blocked"}`), enabling instant alerts on fallback spikes or abnormal block rates.

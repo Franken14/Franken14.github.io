@@ -1,0 +1,107 @@
+---
+---
+
+<figure class="surface-card overflow-hidden rounded-2xl">
+  <div
+    class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3"
+  >
+    <span class="font-mono text-xs font-semibold text-[var(--text-primary)]">
+      System Architecture · Distributed Rate Limiter
+    </span>
+    <span class="font-mono text-[11px] text-[var(--accent)]">Fail-Open + Atomic Lua</span>
+  </div>
+
+  <div class="overflow-x-auto bg-[var(--bg-code)] p-5 sm:p-7">
+    <svg
+      viewBox="0 0 880 340"
+      class="mx-auto h-auto w-full min-w-[640px] max-w-[880px]"
+      role="img"
+      aria-label="Distributed Rate Limiter architecture showing Client Request flowing through Go API Gateway and Circuit Breaker to either Redis Cluster with Atomic Lua Token Bucket or In-Memory Fallback Bucket, with Prometheus telemetry."
+    >
+      <defs>
+        <marker
+          id="rl-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+        <marker
+          id="rl-arrow-warn"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sim-warn)" />
+        </marker>
+        <marker
+          id="rl-arrow-muted"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
+        </marker>
+      </defs>
+
+      <!-- Client Node -->
+      <rect x="20" y="110" width="130" height="72" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+      <text x="85" y="141" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Client Traffic</text>
+      <text x="85" y="161" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="JetBrains Mono, monospace">HTTP / API</text>
+
+      <!-- Arrow Client -> Gateway -->
+      <line x1="150" y1="146" x2="208" y2="146" stroke="var(--accent)" stroke-width="2" marker-end="url(#rl-arrow)" />
+
+      <!-- Go API Gateway -->
+      <rect x="216" y="102" width="166" height="88" rx="12" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.8" />
+      <text x="299" y="133" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Go API Gateway</text>
+      <text x="299" y="152" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="JetBrains Mono, monospace">Middleware + Pool</text>
+      <text x="299" y="171" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">X-RateLimit-* headers</text>
+
+      <!-- Arrow Gateway -> Circuit Breaker -->
+      <line x1="382" y1="146" x2="438" y2="146" stroke="var(--accent)" stroke-width="2" marker-end="url(#rl-arrow)" />
+
+      <!-- Circuit Breaker -->
+      <rect x="446" y="102" width="156" height="88" rx="12" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.6" />
+      <text x="524" y="132" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Circuit Breaker</text>
+      <text x="524" y="151" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="JetBrains Mono, monospace">gobreaker</text>
+      <text x="524" y="170" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Trips after 3 fails</text>
+
+      <!-- Branch 1: CLOSED -> Redis Cluster + Lua -->
+      <path d="M 602 126 C 632 126, 636 74, 668 74" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#rl-arrow)" />
+      <text x="635" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">CLOSED</text>
+
+      <rect x="676" y="28" width="184" height="94" rx="12" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6" />
+      <text x="768" y="56" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Redis Cluster</text>
+      <text x="768" y="75" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="JetBrains Mono, monospace">Atomic Lua Script</text>
+      <text x="768" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">O(1) Token Bucket</text>
+      <text x="768" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Zero race conditions</text>
+
+      <!-- Branch 2: OPEN -> Fallback -->
+      <path d="M 602 166 C 632 166, 636 220, 668 220" fill="none" stroke="var(--sim-warn)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#rl-arrow-warn)" />
+      <text x="635" y="242" text-anchor="middle" fill="var(--sim-warn)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">OPEN / FAIL</text>
+
+      <rect x="676" y="174" width="184" height="94" rx="12" fill="var(--bg-surface)" stroke="var(--sim-warn)" stroke-width="1.6" />
+      <text x="768" y="202" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">In-Memory Fallback</text>
+      <text x="768" y="221" text-anchor="middle" fill="var(--sim-warn)" font-size="11" font-family="JetBrains Mono, monospace">Fail-Open Bucket</text>
+      <text x="768" y="240" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">&lt;1ms local decision</text>
+      <text x="768" y="256" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Availability preserved</text>
+
+      <!-- Prometheus Telemetry -->
+      <line x1="299" y1="190" x2="299" y2="254" stroke="var(--text-muted)" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#rl-arrow-muted)" />
+      <rect x="190" y="262" width="218" height="58" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.4" />
+      <text x="299" y="287" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="Inter, sans-serif">Prometheus Telemetry (/metrics)</text>
+      <text x="299" y="306" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">requests_total · mechanism · latency</text>
+    </svg>
+  </div>
+</figure>

@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import RateLimiterDiagram from '../../components/diagrams/RateLimiterDiagram.astro';
+import RunbookTriageDiagram from '../../components/diagrams/RunbookTriageDiagram.astro';
+import RateLimiterSimulator from '../../components/interactive/RateLimiterSimulator';
+import TriagePipelineExplorer from '../../components/interactive/TriagePipelineExplorer';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, idx) => {
+    const next = projects[(idx + 1) % projects.length];
+    return {
+      params: { slug: project.id },
+      props: {
+        project,
+        nextProject:
+          next && next.id !== project.id
+            ? { id: next.id, title: next.data.title, category: next.data.category }
+            : undefined,
+      },
+    };
+  });
+}
+
+const { project, nextProject } = Astro.props;
+const { Content } = await render(project);
+---
+
+<ProjectLayout
+  title={project.data.title}
+  category={project.data.category}
+  summary={project.data.summary}
+  repoUrl={project.data.repoUrl}
+  stack={project.data.stack}
+  metrics={project.data.metrics}
+  nextProject={nextProject}
+>
+  <Fragment slot="simulator">
+    {
+      project.data.simulator === 'rate-limiter' ? (
+        <RateLimiterSimulator client:visible />
+      ) : (
+        <TriagePipelineExplorer client:visible />
+      )
+    }
+  </Fragment>
+
+  <Fragment slot="diagram">
+    {
+      project.data.simulator === 'rate-limiter' ? (
+        <RateLimiterDiagram />
+      ) : (
+        <RunbookTriageDiagram />
+      )
+    }
+  </Fragment>
+
+  <Content />
+</ProjectLayout>

@@ -1,0 +1,91 @@
+---
+title: Stateful Incident Triage & Runbook Agent
+category: Stateful AI Systems · AIOps
+order: 2
+summary: Event-driven SRE triage and remediation agent built with FastAPI, LangGraph (PostgresSaver), PostgreSQL 16 Hybrid RAG (pgvector + tsvector RRF), and Redis resilience guardrails.
+repoUrl: https://github.com/Franken14/runbook-triage
+stack:
+  - Python
+  - FastAPI
+  - LangGraph
+  - PostgreSQL 16 (pgvector)
+  - Redis
+  - WebSockets
+  - Docker
+metrics:
+  - value: T+2 ms
+    label: Atomic Redis SHA-256 alert storm deduplication
+  - value: RRF k=60
+    label: Hybrid pgvector dense + tsvector sparse fusion
+  - value: 100% HITL
+    label: Code-enforced interrupt gate on mutating actions
+highlights:
+  - Absorbs Prometheus/Datadog alert storms in <2ms via atomic Redis SHA-256 fingerprinting before invoking LLMs.
+  - Solves dense-vector blindness on exact error codes (ExitCode 137, SQLSTATE 53300) via PostgreSQL Hybrid RRF.
+  - Pauses mutating remediations with PostgresSaver checkpoints + WebSockets and enforces 30s mutex + 24h receipt caching.
+simulator: runbook-triage
+---
+
+## Why Naive LLM Agents Fail in Production SRE
+
+Dropping a standard `while not done` agent loop onto a production PagerDuty or Prometheus webhook creates four immediate operational hazards:
+
+1. **Alert Storm Token Cascades**: When a primary database degrades, monitoring tools emit dozens of identical alerts within seconds. Spawning a fresh LLM loop per webhook exhausts token budgets and provider rate limits almost instantly.
+2. **Dense Vector Blindness**: Semantic embeddings capture conceptual similarity well, but frequently miss exact operational tokens like `ExitCode 137`, `SQLSTATE 53300`, or specific Kubernetes pod error strings.
+3. **Volatile Loops & Unsafe Mutations**: In-memory agent loops cannot survive restarts while waiting minutes for an on-call engineer to review a destructive action (`restart_pod_deployment`, `rollback_canary_deployment`), and network retries risk executing mutations twice.
+4. **Prompt-Only Guardrails**: Relying on system prompts ("please ask before restarting pods") is non-deterministic. Safety boundaries must be enforced in application code.
+
+---
+
+## End-to-End Request Lifecycle
+
+```text
+[ Alert Ingestion ]              (T+0ms)   FastAPI async webhook validation (Pydantic v2)
+        │
+[ Redis Fingerprint & Dedup ]    (T+2ms)   SHA-256(service + alert + severity) via SET NX EX
+        │                                  └─ Duplicate? Coalesce telemetry & return 200 OK
+[ Hybrid RRF Retrieval ]         (T+45ms)  PostgreSQL 16: pgvector cosine + tsvector FTS (k=60)
+        │
+[ Sandboxed Diagnostics ]        (T+1.8s)  Auto-run read-only logs, metrics & pod inspection
+        │
+[ Safety Gate & Checkpoint ]     (T+3.2s)  Mutating tool? LangGraph interrupt_before -> PostgresSaver
+        │                                  └─ Stream diff over WebSocket; await POST /approve
+[ Idempotent Remediation ]       (T+45s)   30s Redis distributed mutex + 24h cached receipt
+```
+
+---
+
+## Architectural Decision Matrix
+
+| Layer | Chosen Technology | Rejected Alternatives | Engineering Justification |
+| :--- | :--- | :--- | :--- |
+| **API & Streaming** | **FastAPI (Async Python)** | Django DRF, Flask | Native `asyncio` for concurrent WebSockets, non-blocking DB/LLM I/O, and fast Pydantic v2 validation. |
+| **Storm Deduplication** | **Redis (`SET NX EX`)** | Postgres upserts, local dict | Absorbs webhook bursts in `<2ms` across stateless replicas without exhausting DB connection pools. |
+| **Runbook Retrieval** | **PostgreSQL (`pgvector` + `tsvector` RRF)** | Pinecone / Qdrant, Vector-only | Eliminates dual-write sync issues between relational and vector stores; RRF catches exact hex/error codes. |
+| **State Orchestration** | **LangGraph + `PostgresSaver`** | `AgentExecutor`, CrewAI | Explicit state machine with crash-resilient checkpoints and deterministic `interrupt_before` HITL pauses. |
+| **Tool Safety** | **Split Registry + Redis Idempotency** | Prompt-only instructions | Hard separation between read-only diagnostics and mutating remediations with replay protection. |
+
+---
+
+## Idempotent Tool Execution & Guardrails
+
+Every tool is classified into a strict registry:
+
+- **Read-Only Diagnostics** (auto-executed): log fetching, Prometheus metric queries, Kubernetes pod inspection, and DB connection pool checks.
+- **Mutating Remediations** (always interrupted for SRE approval): `restart_pod_deployment`, `scale_service_replicas`, `flush_redis_cache_key`, `rollback_canary_deployment`.
+
+Once an on-call engineer approves via `POST /api/v1/incidents/{id}/approve`, the executor computes a canonical SHA-256 idempotency key over `(incident_id + tool_name + json_params)`, acquires a **30-second Redis distributed mutex** (`SET lock_key token NX EX 30`), executes the action once, and stores an execution receipt with a **24-hour TTL** so any network retry returns the cached receipt with `"replayed": true`.
+
+---
+
+## Offline Evaluation Benchmark (`evals/benchmark.py`)
+
+To avoid guesswork, the repository includes a deterministic evaluation harness covering **25 synthetic incident scenarios** across five production failure modes:
+
+1. Kubernetes `OOMKilled` (`ExitCode 137`) & memory exhaustion
+2. PostgreSQL connection pool saturation (`SQLSTATE 53300`)
+3. Redis cache eviction and latency degradation
+4. Canary deployment regression (`HTTP 502/504`)
+5. Downstream API rate-limiting cascades (`HTTP 429`)
+
+The harness measures **Recall@1, Recall@3, and MRR** (comparing Pure Vector vs. Sparse Keyword vs. Hybrid RRF), verifies **100% HITL gate enforcement** on mutating actions, and validates both storm suppression and idempotent replay protection.

@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import { withBase } from '../utils/url';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projects" class="scroll-mt-20 border-b border-[var(--border-subtle)] py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+          01 / Featured Systems
+        </div>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Architecture & Engineering Case Studies
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          Production-minded backend systems with full architecture breakdowns, design trade-offs, benchmarks, and
+          interactive in-browser simulators.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      {
+        projects.map((project) => (
+          <article class="surface-card surface-card-interactive flex flex-col justify-between overflow-hidden rounded-2xl">
+            <div class="p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="accent-pill rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                  {project.data.category}
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                  Interactive Demo Inside
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                <a
+                  href={withBase(`/projects/${project.id}`)}
+                  class="transition-colors hover:text-[var(--accent)]"
+                >
+                  {project.data.title}
+                </a>
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {project.data.summary}
+              </p>
+
+              <!-- Key Metrics Strip -->
+              <div class="mt-6 grid grid-cols-3 gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3.5">
+                {project.data.metrics.map((m) => (
+                  <div>
+                    <div class="font-mono text-sm font-bold text-[var(--accent)] tabular-nums sm:text-base">
+                      {m.value}
+                    </div>
+                    <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Key Architectural Highlights -->
+              <ul class="mt-5 space-y-2 text-sm text-[var(--text-secondary)]">
+                {project.data.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <!-- Stack Badges -->
+              <div class="mt-6 flex flex-wrap gap-2">
+                {project.data.stack.map((tech) => (
+                  <span class="slate-pill rounded-md px-2.5 py-1 font-mono text-xs">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-6 py-4 sm:px-7">
+              <a
+                href={withBase(`/projects/${project.id}`)}
+                class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
+              >
+                <span>Read Deep-Dive & Try Simulator</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+
+              <a
+                href={project.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+              >
+                <span>GitHub</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
