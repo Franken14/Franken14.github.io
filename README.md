@@ -4,7 +4,7 @@ Personal engineering portfolio for **Jugnu Gill**, built with **Astro 5**, **Tai
 
 ## Highlights
 
-- **Obsidian + Slate + Electric Teal** dark-first systems palette with flicker-free Dark/Light theme toggle.
+- **Obsidian + Slate + Signal Orange** dark-first systems palette with flicker-free Dark/Light theme toggle.
 - **Scannable Home Flow**: Hero + Telemetry Snapshot, Featured Systems, HCL Software Experience, Skills Matrix, Education & Achievements, and Copy-Email Contact.
 - **Project Deep-Dives (`/projects/*`)**:
   - **Distributed Rate Limiter** — Custom SVG architecture diagram, Engineering Journal trade-offs, `hey` benchmarks (`48,402 RPS`, `8.9ms p99`), and an interactive **Token Bucket + `gobreaker` Circuit Breaker Simulator**.
