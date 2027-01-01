@@ -114,10 +114,9 @@ import { withBase } from '../utils/url';
           <div
             class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3"
           >
-            <div class="flex items-center gap-2">
-              <span class="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-[var(--accent)]"></span>
+            <div class="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+              <span>telemetry</span>
             </div>
             <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
               engineering.metrics
@@ -127,23 +126,32 @@ import { withBase } from '../utils/url';
           <div class="grid grid-cols-1 divide-y divide-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0">
             {
               PROFILE.telemetryMetrics.map((metric, idx) => (
-                <div
+                <a
+                  href={withBase(metric.href)}
                   class:list={[
-                    'p-5',
+                    'group block p-5 transition-colors hover:bg-[var(--bg-elevated)]',
                     idx % 2 === 0 && 'sm:border-r sm:border-[var(--border-subtle)]',
                     idx < 2 && 'sm:border-b sm:border-[var(--border-subtle)]',
                   ]}
                 >
-                  <div class="font-mono text-2xl font-bold tracking-tight text-[var(--accent)] tabular-nums">
-                    {metric.value}
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-mono text-2xl font-bold tracking-tight text-[var(--accent)] tabular-nums">
+                      {metric.value}
+                    </div>
+                    <span
+                      class="font-mono text-xs text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
                   </div>
-                  <div class="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                  <div class="mt-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
                     {metric.label}
                   </div>
                   <div class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
                     {metric.detail}
                   </div>
-                </div>
+                </a>
               ))
             }
           </div>

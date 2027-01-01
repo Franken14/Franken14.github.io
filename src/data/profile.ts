@@ -2,6 +2,7 @@ export interface MetricItem {
   value: string;
   label: string;
   detail: string;
+  href: string;
 }
 
 export interface ExperienceBlock {
@@ -37,21 +38,25 @@ export const PROFILE = {
       value: '48,402 RPS',
       label: 'Distributed Rate Limiter',
       detail: '8.9ms p99 · Go + Redis Cluster + Lua',
+      href: '/projects/rate-limiter',
     },
     {
       value: '80,000+ LOC',
       label: 'Legacy Core Refactored',
       detail: 'Parser & execution services at HCL Software',
+      href: '/#experience',
     },
     {
       value: '~0% Failure',
       label: 'Airflow Orchestration',
       detail: '100% execution integrity across external outages',
+      href: '/#experience',
     },
     {
       value: 'Top 80',
       label: 'PGEE 2022 · IIIT Hyderabad',
       detail: 'M.Tech CS · GATE CS 2022 AIR 1949',
+      href: '/#education',
     },
   ] satisfies MetricItem[],
   experience: {
