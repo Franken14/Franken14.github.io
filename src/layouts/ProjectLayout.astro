@@ -31,6 +31,16 @@ const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro
     <!-- Project Header Banner -->
     <header class="relative overflow-hidden border-b border-[var(--border-subtle)]">
       <div class="bg-dot-grid pointer-events-none absolute inset-0 opacity-45"></div>
+      <div
+        class="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full blur-3xl"
+        style="background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);"
+      >
+      </div>
+      <div
+        class="pointer-events-none absolute -bottom-24 -left-12 h-64 w-64 rounded-full blur-3xl"
+        style="background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);"
+      >
+      </div>
       <div class="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <a
           href={withBase('/#projects')}
@@ -44,14 +54,14 @@ const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro
         </a>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <span class="accent-pill rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
+          <span class="teal-pill rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
             {category}
           </span>
           <a
             href="#simulator"
             class="slate-pill inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--teal)]"></span>
             <span>Jump to Interactive Simulator ↓</span>
           </a>
         </div>
@@ -87,8 +97,8 @@ const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro
         <div class="mt-8 grid gap-4 sm:grid-cols-3">
           {
             metrics.map((m) => (
-              <div class="surface-card rounded-xl p-4">
-                <div class="font-mono text-2xl font-bold text-[var(--accent)] tabular-nums">{m.value}</div>
+              <div class="surface-card dual-top-accent overflow-hidden rounded-xl p-4">
+                <div class="font-mono text-2xl font-bold text-[var(--teal)] tabular-nums">{m.value}</div>
                 <div class="mt-1 text-xs text-[var(--text-secondary)]">{m.label}</div>
               </div>
             ))
@@ -107,7 +117,7 @@ const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro
       <section id="simulator" class="scroll-mt-24">
         <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--teal)]">
               Interactive System Visual
             </div>
             <h2 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -122,7 +132,7 @@ const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro
       <!-- Architecture Diagram -->
       <section id="architecture" class="mt-14 scroll-mt-24">
         <div class="mb-4">
-          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--teal)]">
             System Topology
           </div>
           <h2 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -143,14 +153,14 @@ const { title, category, summary, repoUrl, stack, metrics, nextProject } = Astro
           <div class="mt-16 border-t border-[var(--border-subtle)] pt-10">
             <a
               href={withBase(`/projects/${nextProject.id}`)}
-              class="surface-card surface-card-interactive flex items-center justify-between gap-4 rounded-2xl p-6"
+              class="surface-card surface-card-interactive dual-top-accent flex items-center justify-between gap-4 overflow-hidden rounded-2xl p-6"
             >
               <div>
                 <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                   Next Engineering Case Study
                 </div>
                 <div class="mt-1 text-xl font-bold text-[var(--text-primary)]">{nextProject.title}</div>
-                <div class="mt-1 font-mono text-xs text-[var(--accent)]">{nextProject.category}</div>
+                <div class="mt-1 font-mono text-xs text-[var(--teal)]">{nextProject.category}</div>
               </div>
               <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 →

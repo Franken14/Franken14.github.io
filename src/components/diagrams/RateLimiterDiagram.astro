@@ -1,14 +1,14 @@
 ---
 ---
 
-<figure class="surface-card overflow-hidden rounded-2xl">
+<figure class="surface-card dual-top-accent overflow-hidden rounded-2xl">
   <div
     class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3"
   >
     <span class="font-mono text-xs font-semibold text-[var(--text-primary)]">
       System Architecture · Distributed Rate Limiter
     </span>
-    <span class="font-mono text-[11px] text-[var(--accent)]">Fail-Open + Atomic Lua</span>
+    <span class="font-mono text-[11px] text-[var(--teal)]">Fail-Open + Atomic Lua</span>
   </div>
 
   <div class="overflow-x-auto bg-[var(--bg-code)] p-5 sm:p-7">
@@ -28,7 +28,7 @@
           markerHeight="7"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--teal)" />
         </marker>
         <marker
           id="rl-arrow-warn"
@@ -60,30 +60,30 @@
       <text x="85" y="161" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="JetBrains Mono, monospace">HTTP / API</text>
 
       <!-- Arrow Client -> Gateway -->
-      <line x1="150" y1="146" x2="208" y2="146" stroke="var(--accent)" stroke-width="2" marker-end="url(#rl-arrow)" />
+      <line x1="150" y1="146" x2="208" y2="146" stroke="var(--teal)" stroke-width="2" marker-end="url(#rl-arrow)" />
 
       <!-- Go API Gateway -->
-      <rect x="216" y="102" width="166" height="88" rx="12" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.8" />
+      <rect x="216" y="102" width="166" height="88" rx="12" fill="var(--bg-surface)" stroke="var(--teal)" stroke-width="1.8" />
       <text x="299" y="133" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Go API Gateway</text>
-      <text x="299" y="152" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="JetBrains Mono, monospace">Middleware + Pool</text>
+      <text x="299" y="152" text-anchor="middle" fill="var(--teal)" font-size="11" font-family="JetBrains Mono, monospace">Middleware + Pool</text>
       <text x="299" y="171" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">X-RateLimit-* headers</text>
 
       <!-- Arrow Gateway -> Circuit Breaker -->
-      <line x1="382" y1="146" x2="438" y2="146" stroke="var(--accent)" stroke-width="2" marker-end="url(#rl-arrow)" />
+      <line x1="382" y1="146" x2="438" y2="146" stroke="var(--teal)" stroke-width="2" marker-end="url(#rl-arrow)" />
 
       <!-- Circuit Breaker -->
-      <rect x="446" y="102" width="156" height="88" rx="12" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.6" />
+      <rect x="446" y="102" width="156" height="88" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.6" />
       <text x="524" y="132" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Circuit Breaker</text>
       <text x="524" y="151" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="JetBrains Mono, monospace">gobreaker</text>
       <text x="524" y="170" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Trips after 3 fails</text>
 
       <!-- Branch 1: CLOSED -> Redis Cluster + Lua -->
-      <path d="M 602 126 C 632 126, 636 74, 668 74" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#rl-arrow)" />
-      <text x="635" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">CLOSED</text>
+      <path d="M 602 126 C 632 126, 636 74, 668 74" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#rl-arrow)" />
+      <text x="635" y="64" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">CLOSED</text>
 
-      <rect x="676" y="28" width="184" height="94" rx="12" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6" />
+      <rect x="676" y="28" width="184" height="94" rx="12" fill="var(--bg-surface)" stroke="var(--teal)" stroke-width="1.6" />
       <text x="768" y="56" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Redis Cluster</text>
-      <text x="768" y="75" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="JetBrains Mono, monospace">Atomic Lua Script</text>
+      <text x="768" y="75" text-anchor="middle" fill="var(--teal)" font-size="11" font-family="JetBrains Mono, monospace">Atomic Lua Script</text>
       <text x="768" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">O(1) Token Bucket</text>
       <text x="768" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Zero race conditions</text>
 

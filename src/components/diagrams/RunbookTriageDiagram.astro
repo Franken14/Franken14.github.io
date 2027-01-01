@@ -1,14 +1,14 @@
 ---
 ---
 
-<figure class="surface-card overflow-hidden rounded-2xl">
+<figure class="surface-card dual-top-accent overflow-hidden rounded-2xl">
   <div
     class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3"
   >
     <span class="font-mono text-xs font-semibold text-[var(--text-primary)]">
       System Architecture · Stateful Incident Triage & Runbook Agent
     </span>
-    <span class="font-mono text-[11px] text-[var(--accent)]">LangGraph + Hybrid RRF + HITL</span>
+    <span class="font-mono text-[11px] text-[var(--teal)]">LangGraph + Hybrid RRF + HITL</span>
   </div>
 
   <div class="overflow-x-auto bg-[var(--bg-code)] p-5 sm:p-7">
@@ -28,7 +28,7 @@
           markerHeight="7"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--teal)" />
         </marker>
         <marker
           id="rt-arrow-warn"
@@ -51,11 +51,11 @@
       <text x="122" y="70" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">Alert Webhook</text>
       <text x="122" y="86" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Prometheus / PagerDuty</text>
 
-      <line x1="210" y1="73" x2="254" y2="73" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
+      <line x1="210" y1="73" x2="254" y2="73" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
 
-      <rect x="262" y="48" width="234" height="50" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6" />
+      <rect x="262" y="48" width="234" height="50" rx="10" fill="var(--bg-surface)" stroke="var(--teal)" stroke-width="1.6" />
       <text x="379" y="70" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">FastAPI + Redis Dedup</text>
-      <text x="379" y="86" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="JetBrains Mono, monospace">SHA-256 SET NX EX (T+2ms)</text>
+      <text x="379" y="86" text-anchor="middle" fill="var(--teal)" font-size="10" font-family="JetBrains Mono, monospace">SHA-256 SET NX EX (T+2ms)</text>
 
       <line x1="496" y1="73" x2="554" y2="73" stroke="var(--sim-warn)" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#rt-arrow-warn)" />
       <rect x="562" y="48" width="320" height="50" rx="10" fill="var(--bg-elevated)" stroke="var(--border-subtle)" stroke-width="1.4" />
@@ -63,25 +63,25 @@
       <text x="722" y="86" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Prevents runaway LLM token loops (200 OK)</text>
 
       <!-- Down arrow Layer 1 -> Layer 2 -->
-      <line x1="379" y1="98" x2="379" y2="146" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
+      <line x1="379" y1="98" x2="379" y2="146" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
 
       <!-- Layer 2 Container -->
       <rect x="16" y="132" width="888" height="114" rx="14" fill="var(--bg-surface)" fill-opacity="0.45" stroke="var(--border-subtle)" stroke-dasharray="4 4" />
       <text x="32" y="152" fill="var(--text-muted)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">2. STATEFUL LANGGRAPH ORCHESTRATOR (PostgresSaver)</text>
 
-      <rect x="34" y="166" width="240" height="64" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6" />
+      <rect x="34" y="166" width="240" height="64" rx="10" fill="var(--bg-surface)" stroke="var(--teal)" stroke-width="1.6" />
       <text x="154" y="191" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">Hybrid RRF Retriever</text>
-      <text x="154" y="208" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="JetBrains Mono, monospace">pgvector + tsvector (k=60)</text>
+      <text x="154" y="208" text-anchor="middle" fill="var(--teal)" font-size="10" font-family="JetBrains Mono, monospace">pgvector + tsvector (k=60)</text>
       <text x="154" y="222" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">PostgreSQL 16 · T+45ms</text>
 
-      <line x1="274" y1="198" x2="322" y2="198" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
+      <line x1="274" y1="198" x2="322" y2="198" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
 
       <rect x="330" y="166" width="246" height="64" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
       <text x="453" y="191" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">Read-Only Diagnostics</text>
       <text x="453" y="208" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="JetBrains Mono, monospace">Logs · Metrics · Pod Status</text>
       <text x="453" y="222" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Sandboxed + Step Budget</text>
 
-      <line x1="576" y1="198" x2="624" y2="198" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
+      <line x1="576" y1="198" x2="624" y2="198" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
 
       <rect x="632" y="166" width="250" height="64" rx="10" fill="var(--bg-elevated)" stroke="var(--sim-warn)" stroke-width="1.6" />
       <text x="757" y="191" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">Safety Gate & Risk Classifier</text>
@@ -100,18 +100,18 @@
       <text x="749" y="341" text-anchor="middle" fill="var(--sim-warn)" font-size="10" font-family="JetBrains Mono, monospace">WS Stream -> POST /approve</text>
       <text x="749" y="357" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Persisted across restarts</text>
 
-      <line x1="616" y1="334" x2="564" y2="334" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
+      <line x1="616" y1="334" x2="564" y2="334" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
 
-      <rect x="294" y="300" width="262" height="68" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6" />
+      <rect x="294" y="300" width="262" height="68" rx="10" fill="var(--bg-surface)" stroke="var(--teal)" stroke-width="1.6" />
       <text x="425" y="324" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">Idempotent Tool Executor</text>
-      <text x="425" y="341" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="JetBrains Mono, monospace">30s Redis Mutex + 24h Receipt</text>
+      <text x="425" y="341" text-anchor="middle" fill="var(--teal)" font-size="10" font-family="JetBrains Mono, monospace">30s Redis Mutex + 24h Receipt</text>
       <text x="425" y="357" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Safe under retries & concurrency</text>
 
-      <line x1="294" y1="334" x2="242" y2="334" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
+      <line x1="294" y1="334" x2="242" y2="334" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#rt-arrow)" />
 
       <rect x="34" y="300" width="200" height="68" rx="10" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.5" />
       <text x="134" y="324" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="Inter, sans-serif">Health Verification</text>
-      <text x="134" y="341" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="JetBrains Mono, monospace">Post-Remediation Check</text>
+      <text x="134" y="341" text-anchor="middle" fill="var(--teal)" font-size="10" font-family="JetBrains Mono, monospace">Post-Remediation Check</text>
       <text x="134" y="357" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">Incident -> RESOLVED</text>
     </svg>
   </div>

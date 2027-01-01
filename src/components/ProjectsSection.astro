@@ -9,7 +9,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--teal)]">
           01 / Featured Systems
         </div>
         <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
@@ -25,14 +25,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <div class="grid gap-8 lg:grid-cols-2">
       {
         projects.map((project) => (
-          <article class="surface-card surface-card-interactive flex flex-col justify-between overflow-hidden rounded-2xl">
+          <article class="surface-card surface-card-interactive dual-top-accent flex flex-col justify-between overflow-hidden rounded-2xl">
             <div class="p-6 sm:p-7">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="accent-pill rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                <span class="teal-pill rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
                   {project.data.category}
                 </span>
                 <span class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                  <span class="h-1.5 w-1.5 rounded-full bg-[var(--teal)]" />
                   Interactive Demo Inside
                 </span>
               </div>
@@ -54,7 +54,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <div class="mt-6 grid grid-cols-3 gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3.5">
                 {project.data.metrics.map((m) => (
                   <div>
-                    <div class="font-mono text-sm font-bold text-[var(--accent)] tabular-nums sm:text-base">
+                    <div class="font-mono text-sm font-bold text-[var(--teal)] tabular-nums sm:text-base">
                       {m.value}
                     </div>
                     <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">{m.label}</div>
@@ -66,7 +66,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <ul class="mt-5 space-y-2 text-sm text-[var(--text-secondary)]">
                 {project.data.highlights.map((item) => (
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--teal)]" />
                     <span>{item}</span>
                   </li>
                 ))}

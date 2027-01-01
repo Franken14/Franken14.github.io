@@ -218,7 +218,7 @@ export default function RateLimiterSimulator() {
         : 'var(--sim-err)';
 
   return (
-    <div className="surface-card overflow-hidden rounded-2xl">
+    <div className="surface-card dual-top-accent overflow-hidden rounded-2xl">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
@@ -300,7 +300,7 @@ export default function RateLimiterSimulator() {
                     : 'Redis Cluster (Atomic Lua)'}
                 </strong>
               </span>
-              <span className="font-bold text-[var(--accent)] tabular-nums">
+              <span className="font-bold text-[var(--teal)] tabular-nums">
                 {Math.floor(activeTokens)} / {activeCap} tokens
               </span>
             </div>
@@ -311,7 +311,7 @@ export default function RateLimiterSimulator() {
                 style={{
                   width: `${fillPercent}%`,
                   backgroundColor:
-                    circuitState === 'OPEN' || redisOutage ? 'var(--sim-warn)' : 'var(--accent)',
+                    circuitState === 'OPEN' || redisOutage ? 'var(--sim-warn)' : 'var(--teal)',
                 }}
               />
             </div>
@@ -328,7 +328,7 @@ export default function RateLimiterSimulator() {
                       backgroundColor: filled
                         ? circuitState === 'OPEN' || redisOutage
                           ? 'var(--sim-warn)'
-                          : 'var(--accent)'
+                          : 'var(--teal)'
                         : 'var(--bg-elevated)',
                     }}
                   />
@@ -440,7 +440,7 @@ export default function RateLimiterSimulator() {
                         className="rounded px-1.5 py-0.5 text-[10px] uppercase"
                         style={{
                           color:
-                            entry.mechanism === 'redis' ? 'var(--accent)' : 'var(--sim-warn)',
+                            entry.mechanism === 'redis' ? 'var(--teal)' : 'var(--sim-warn)',
                           backgroundColor: 'var(--bg-code)',
                         }}
                       >

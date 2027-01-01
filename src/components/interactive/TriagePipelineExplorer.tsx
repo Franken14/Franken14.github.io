@@ -205,7 +205,7 @@ export default function TriagePipelineExplorer() {
   ];
 
   return (
-    <div className="surface-card overflow-hidden rounded-2xl">
+    <div className="surface-card dual-top-accent overflow-hidden rounded-2xl">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
@@ -217,7 +217,7 @@ export default function TriagePipelineExplorer() {
                   ? 'var(--sim-warn)'
                   : phase === 'REJECTED'
                     ? 'var(--sim-err)'
-                    : 'var(--accent)',
+                    : 'var(--teal)',
             }}
           />
           <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
@@ -225,7 +225,7 @@ export default function TriagePipelineExplorer() {
           </span>
         </div>
 
-        <span className="font-mono text-xs text-[var(--accent)]">
+        <span className="font-mono text-xs text-[var(--teal)]">
           STATE: {phase}
         </span>
       </div>
@@ -286,9 +286,9 @@ export default function TriagePipelineExplorer() {
               key={st.key}
               className="rounded-xl border px-3.5 py-3 font-mono text-xs transition-colors"
               style={{
-                borderColor: st.active ? 'var(--accent-border)' : 'var(--border-subtle)',
-                backgroundColor: st.active ? 'var(--accent-soft)' : 'var(--bg-code)',
-                color: st.active ? 'var(--accent)' : 'var(--text-muted)',
+                borderColor: st.active ? 'var(--teal-border)' : 'var(--border-subtle)',
+                backgroundColor: st.active ? 'var(--teal-soft)' : 'var(--bg-code)',
+                color: st.active ? 'var(--teal)' : 'var(--text-muted)',
               }}
             >
               {st.label}
@@ -338,7 +338,7 @@ export default function TriagePipelineExplorer() {
                         key={cand.runbook}
                         className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 font-mono text-xs"
                         style={{
-                          borderColor: i === 0 ? 'var(--accent-border)' : 'var(--border-subtle)',
+                          borderColor: i === 0 ? 'var(--teal-border)' : 'var(--border-subtle)',
                           backgroundColor: 'var(--bg-surface)',
                         }}
                       >
@@ -353,7 +353,7 @@ export default function TriagePipelineExplorer() {
                         </span>
                         <span className="text-[11px] text-[var(--text-muted)] tabular-nums">
                           dense:#{cand.denseRank} · sparse:#{cand.sparseRank} ·{' '}
-                          <strong className="text-[var(--accent)]">RRF {cand.rrfScore}</strong>
+                          <strong className="text-[var(--teal)]">RRF {cand.rrfScore}</strong>
                         </span>
                       </div>
                     ))}
@@ -430,10 +430,10 @@ export default function TriagePipelineExplorer() {
 
                 {/* Idempotency Replay Tester */}
                 {phase === 'EXECUTED' && (
-                  <div className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
+                  <div className="rounded-xl border border-[var(--teal-border)] bg-[var(--teal-soft)] p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <div className="font-mono text-xs font-bold text-[var(--accent)]">
+                        <div className="font-mono text-xs font-bold text-[var(--teal)]">
                           RESOLVED · Receipt Cached (24h TTL)
                         </div>
                         <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -459,7 +459,7 @@ export default function TriagePipelineExplorer() {
           <div className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] lg:col-span-5">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2.5 font-mono text-[11px] text-[var(--text-muted)]">
               <span>WS /incidents/{scenario.incidentId}/stream</span>
-              <span className="text-[var(--accent)]">LIVE</span>
+              <span className="text-[var(--teal)]">LIVE</span>
             </div>
 
             <div className="h-[280px] overflow-y-auto p-3.5 font-mono text-[11px] leading-relaxed">

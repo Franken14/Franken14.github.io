@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 /*
- * Two-color + one-accent systems palette:
- *   Color 1 (Canvas):  Charcoal Obsidian (#0B0E14) | Warm Alabaster (#FAF8F5)
- *   Color 2 (Surface): Graphite Slate (#141923)    | Crisp Paper (#FFFFFF)
- *   Accent (Signal):   Signal Orange (#F97316)     | Burnt Orange (#EA580C)
+ * Dual-accent systems palette (70 / 20 / 7 / 3 rule):
+ *   Canvas (70%):           Charcoal Obsidian (#0B0E14) | Warm Alabaster (#FAF8F5)
+ *   Surface (20%):          Graphite Slate (#141923)    | Crisp Paper (#FFFFFF)
+ *   Telemetry Teal (~7%):   Electric Teal (#2DD4BF)     | Deep Teal (#0D9488)   -> data, metrics, stability
+ *   Action Orange (~3%):    Signal Orange (#F97316)     | Burnt Orange (#EA580C)-> CTAs, links, hovers, gates
  */
 :root,
 [data-theme="dark"] {
@@ -17,19 +18,28 @@
   --text-primary: #f4f5f7;
   --text-secondary: #9aa4b5;
   --text-muted: #6c7689;
+
+  /* Action Accent — Signal Orange */
   --accent: #f97316;
   --accent-hover: #fb923c;
   --accent-fg: #0b0e14;
   --accent-soft: rgba(249, 115, 22, 0.13);
-  --accent-border: rgba(249, 115, 22, 0.36);
-  --accent-glow: rgba(249, 115, 22, 0.18);
+  --accent-border: rgba(249, 115, 22, 0.38);
+  --accent-glow: rgba(249, 115, 22, 0.16);
+
+  /* Telemetry Accent — Electric Teal */
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.11);
+  --teal-border: rgba(45, 212, 191, 0.32);
+  --teal-glow: rgba(45, 212, 191, 0.15);
+
   --grid-dot: rgba(154, 164, 181, 0.15);
   --nav-bg: rgba(11, 14, 20, 0.84);
   --shadow-card: 0 12px 32px -12px rgba(2, 4, 10, 0.7);
 
   /* Semantic tokens reserved strictly for simulator states */
-  --sim-ok: #10b981;
-  --sim-warn: #facc15;
+  --sim-ok: #2dd4bf;
+  --sim-warn: #f97316;
   --sim-err: #f43f5e;
   color-scheme: dark;
 }
@@ -44,18 +54,27 @@
   --text-primary: #14171f;
   --text-secondary: #4b5563;
   --text-muted: #6b7280;
+
+  /* Action Accent — Burnt Orange */
   --accent: #ea580c;
   --accent-hover: #c2410c;
   --accent-fg: #ffffff;
   --accent-soft: rgba(234, 88, 12, 0.1);
-  --accent-border: rgba(234, 88, 12, 0.34);
-  --accent-glow: rgba(234, 88, 12, 0.14);
+  --accent-border: rgba(234, 88, 12, 0.35);
+  --accent-glow: rgba(234, 88, 12, 0.13);
+
+  /* Telemetry Accent — Deep Teal */
+  --teal: #0d9488;
+  --teal-soft: rgba(13, 148, 136, 0.1);
+  --teal-border: rgba(13, 148, 136, 0.32);
+  --teal-glow: rgba(13, 148, 136, 0.12);
+
   --grid-dot: rgba(75, 85, 99, 0.18);
   --nav-bg: rgba(250, 248, 245, 0.86);
   --shadow-card: 0 12px 28px -14px rgba(20, 23, 31, 0.1);
 
-  --sim-ok: #059669;
-  --sim-warn: #ca8a04;
+  --sim-ok: #0d9488;
+  --sim-warn: #ea580c;
   --sim-err: #e11d48;
   color-scheme: light;
 }
@@ -115,6 +134,32 @@
   background-color: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent);
+}
+
+.teal-pill {
+  background-color: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  color: var(--teal);
+}
+
+.dual-top-accent {
+  position: relative;
+}
+
+.dual-top-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--teal) 28%,
+    var(--accent) 72%,
+    transparent 100%
+  );
+  opacity: 0.78;
+  pointer-events: none;
 }
 
 .slate-pill {
@@ -209,7 +254,7 @@
 .case-study-prose code:not(pre code) {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  color: var(--accent);
+  color: var(--teal);
   padding: 0.12rem 0.38rem;
   border-radius: 0.35rem;
   font-size: 0.85em;
@@ -227,7 +272,7 @@
 }
 
 .case-study-prose blockquote {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--teal);
   background-color: var(--bg-surface);
   padding: 0.9rem 1.2rem;
   border-radius: 0 0.65rem 0.65rem 0;
